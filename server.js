@@ -22,6 +22,10 @@ function sendJson(res, status, data) {
   res.writeHead(status, {"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
   res.end(JSON.stringify(data));
 }
+
+// API JSON
+// API JSON
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let body = "";
@@ -75,8 +79,46 @@ async function serveStatic(res, pathname) {
     sendJson(res, 404, {error:"Arquivo não encontrado. Coloque seu HTML na pasta public/."});
   }
 }
-const server = http.createServer(async (req, res) => {
+//const server = http.createServer(async (req, res) => {
+  const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+  
+  // =====================================
+// API JSON - TXVIDEOS
+// =====================================
+
+if (req.method === "GET" && url.pathname === "/api") {
+  try {
+    const API_FILE = path.join(DATA_DIR, "pedidos.json");
+    
+    // Cria o arquivo caso não exista
+    try {
+      await fs.access(API_FILE);
+    } catch {
+      await fs.writeFile(API_FILE, JSON.stringify({
+        status: true,
+        api: "TXVIDEOS",
+        version: "1.0",
+        users: [],
+        posts: [],
+        videos: []
+      }, null, 2));
+    }
+    
+    const json = await fs.readFile(API_FILE, "utf8");
+    
+    return sendJson(res, 200, JSON.parse(json));
+    
+  } catch (error) {
+    console.error("[API]".brightRed, error);
+    
+    return sendJson(res, 500, {
+      status: false,
+      error: "Erro ao carregar API."
+    });
+  }
+}
+  
   if (req.method === "POST" && url.pathname === "/api/orders") {
     try {
       const input = JSON.parse((await readBody(req)) || "{}");
