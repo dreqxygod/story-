@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<script src="/checkout-form.js" defer></script>
+<title>T7 Store — Smartphones</title>
+
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+</script>
+<style>
+:root {
+  --blue:#bdbdbd;
+  --dark:#080808;
+  --black:#000;
+  --card:#141414;
+  --muted:#929292;
+  --border:rgba(255,255,255,.09);
+  --white:#f5f8ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:var(--white);font-family:Inter,sans-serif;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+header{
+  height:76px;background:rgba(7,20,38,.94);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;
+}
+.nav{
+  max-width:1200px;height:100%;margin:auto;padding:0 22px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:27px;color:#a8b8ce;font-size:13px}
+.nav-links a:hover{color:white}
+.nav-actions{display:flex;align-items:center;gap:9px}
+
+.account-button,.cart-button{
+  position:relative;width:43px;height:43px;min-width:43px;padding:0;
+  display:grid;place-items:center;background:#142a46;color:white;
+  border:1px solid var(--border);border-radius:12px;font-size:22px;
+  transition:.25s;overflow:;
+}
+.account-button:hover,.cart-button:hover{background:#1b4d8b;transform:translateY(-2px)}
+.account-button i,.cart-button i{font-size:22px;line-height:1}
+.account-button img{display:none;width:100%;height:100%;object-fit:cover;border-radius:11px}
+.cart-count{
+  position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;
+  display:grid;place-items:center;background:var(--blue);border-radius:50%;
+  font-size:10px;font-weight:bold;z-index:2;
+}
+
+main{max-width:1200px;margin:auto;padding:0 22px 70px}
+.hero{
+  min-height:390px;display:flex;align-items:center;justify-content:space-between;
+  gap:30px;padding:55px 45px;margin-top:27px;border-radius:25px;overflow:hidden;
+  position:relative;
+  background:radial-gradient(circle at 80% 50%,rgba(49,133,255,.32),transparent 36%),linear-gradient(115deg,#10294b,#0b1a30 65%,#102b50);
+  border:1px solid rgba(91,155,255,.17);
+}
+.hero-content{max-width:510px;position:relative;z-index:2;animation:slideUp .7s ease}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:30px;
+  background:rgba(49,133,255,.15);color:#83b7ff;font-size:11px;font-weight:700;margin-bottom:22px;
+}
+.hero h1{font-size:clamp(35px,5vw,57px);line-height:1.07;letter-spacing:-2.5px}
+.hero h1 span{color:#60a5ff}
+.hero p{color:#a7bad2;line-height:1.7;font-size:14px;margin:18px 0 25px;max-width:410px}
+.hero-button{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 19px;
+  background:var(--blue);border-radius:11px;font-size:13px;font-weight:700;transition:.25s;
+}
+.hero-button:hover{background:#5b9eff;transform:translateY(-3px)}
+.hero-visual{width:40%;min-width:230px;display:flex;justify-content:center;position:relative;z-index:2}
+.hero-phone{
+  width:175px;height:280px;border-radius:28px;padding:9px;
+  background:linear-gradient(130deg,#d9e8ff,#416da7,#142f57);
+  box-shadow:0 25px 65px rgba(0,0,0,.5);transform:rotate(-9deg);animation:float 4s ease-in-out infinite;
+}
+.hero-phone img{width:100%;height:100%;border-radius:21px;object-fit:cover}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-9deg)}
+  50%{transform:translateY(-15px) rotate(-5deg)}
+}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:24px 0 55px}
+.feature{
+  display:flex;align-items:center;gap:13px;background:#0d1d32;
+  border:1px solid var(--border);padding:17px;border-radius:14px;
+}
+.feature i{font-size:25px;color:#5da1ff}
+.feature strong{display:block;font-size:12px;margin-bottom:4px}
+.feature small{color:var(--muted);font-size:10px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.section-heading h2{font-size:25px;letter-spacing:-.8px}
+.section-heading p{color:var(--muted);font-size:12px;margin-top:7px}
+.search-box{
+  width:270px;height:44px;display:flex;align-items:center;gap:10px;padding:0 13px;
+  background:#10223a;border:1px solid var(--border);border-radius:11px;transition:.2s;
+}
+.search-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,133,255,.1)}
+.search-box i{color:#80b5ff;font-size:19px}
+.search-box input{background:transparent;border:0;outline:none;color:white;width:100%;font-size:16px}
+.search-box input::placeholder{color:#7388a3}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filter{
+  background:#102039;border:1px solid var(--border);color:#a8b8ce;
+  padding:9px 14px;border-radius:9px;font-size:11px;transition:.2s;
+}
+.filter:hover,.filter.active{background:#1b4d8b;border-color:#438cff;color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product{
+  background:#102039;border:1px solid var(--border);border-radius:17px;
+  overflow:hidden;transition:.3s;animation:slideUp .5s ease both;
+}
+.product:hover{transform:translateY(-6px);border-color:rgba(72,145,255,.5);box-shadow:0 15px 35px rgba(0,0,0,.2)}
+.product-image{
+  height:210px;background:linear-gradient(145deg,#182e4b,#0b192c);
+  position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;
+}
+.product-image img{width:250px;height:250px;object-fit:contain;padding:;transition:.4s}
+.product:hover .product-image img{transform:scale(1.07)}
+.product-tag{
+  position:absolute;top:12px;left:12px;background:#246ed0;padding:6px 9px;
+  border-radius:6px;font-size:9px;font-weight:800;z-index:2;
+}
+.product-info{padding:17px}
+.product-info small{color:#82b4ff;font-size:10px;font-weight:700}
+.product-info h3{font-size:15px;margin:8px 0}
+.product-info p{font-size:11px;color:var(--muted);min-height:30px;line-height:1.5}
+.price{font-size:20px;font-weight:800;margin:14px 0}
+.price small{display:block;color:#758ba7;font-weight:400;font-size:10px;margin-top:4px}
+.add-button{
+  width:100%;border:0;background:#2879ed;color:white;border-radius:9px;
+  padding:12px;font-size:11px;font-weight:700;transition:.2s;
+}
+.add-button:hover{background:#4995ff}
+.no-results{display:none;text-align:center;color:var(--muted);padding:50px 10px;grid-column:1/-1}
+footer{border-top:1px solid var(--border);padding:27px 20px;text-align:center;color:#71839d;font-size:11px}
+footer strong{color:#6daaff}
+
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);
+  z-index:40;opacity:0;visibility:hidden;transition:.3s;
+}
+.overlay.active{opacity:1;visibility:visible}
+
+.cart-panel{
+  position:fixed;z-index:41;top:0;right:0;width:min(430px,100%);height:100%;
+  background:#0c1b30;border-left:1px solid var(--border);padding:23px;
+  display:flex;flex-direction:column;transform:translateX(105%);
+  transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+.cart-panel.active{transform:translateX(0)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.panel-head h2{font-size:19px}
+.close-button{border:0;background:#1b304b;color:white;width:35px;height:35px;border-radius:9px;font-size:20px}
+.cart-items{flex:1;overflow-y:auto;padding:15px 0}
+.cart-empty{text-align:center;color:var(--muted);padding:65px 15px}
+.cart-empty i{font-size:48px;color:#548ed9;display:block;margin-bottom:13px}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-item img{width:65px;height:65px;object-fit:contain;background:#172b46;border-radius:10px}
+.cart-item-info{flex:1}
+.cart-item-info strong{font-size:12px}
+.cart-item-info small{display:block;color:#80b3ff;margin-top:5px}
+.quantity{display:flex;align-items:center;gap:9px;margin-top:8px}
+.quantity button{width:24px;height:24px;border:0;border-radius:6px;color:white;background:#203956}
+.remove-item{background:transparent;border:0;color:#ff7888;font-size:18px}
+.cart-total{border-top:1px solid var(--border);padding-top:17px}
+.total-line{display:flex;justify-content:space-between;font-size:13px;margin-bottom:16px}
+.total-line strong{font-size:20px}
+.checkout-button{width:100%;border:0;padding:15px;border-radius:11px;background:var(--blue);color:white;font-weight:800}
+
+/* PAINEL DE CONTA */
+.account-panel{
+  position:fixed;z-index:41;top:0;right:0;width:min(430px,100%);height:100%;
+  padding:23px;background:#0c1b30;border-left:1px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;
+  transform:translateX(105%);transition:.35s cubic-bezier(.2,.8,.2,1);
+}
+.account-panel.active{transform:translateX(0)}
+.account-content{padding-top:25px}
+.account-intro{text-align:center;padding:20px 10px}
+.account-avatar{
+  width:100px;height:100px;margin:0 auto 15px;display:grid;place-items:center;
+  border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#3185ff,#174a91);
+  font-size:43px;box-shadow:0 8px 30px rgba(49,133,255,.2);
+  border:3px solid rgba(255,255,255,.12);
+}
+.account-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.account-intro h3{font-size:20px;margin-bottom:8px}
+.account-intro p{color:var(--muted);font-size:11px;line-height:1.6}
+.account-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#09172a;
+  padding:5px;border-radius:11px;margin:15px 0 22px;
+}
+.account-tabs button{
+  border:0;padding:12px;border-radius:8px;color:#9aadc6;
+  background:transparent;font-size:12px;font-weight:700;
+}
+.account-tabs button.active{background:#1b4d8b;color:white}
+.account-form .form-group{margin-bottom:15px}
+.account-submit{
+  width:100%;border:0;padding:14px;color:white;background:var(--blue);
+  border-radius:10px;font-weight:800;margin-top:8px;
+}
+.account-submit:hover{background:#579aff}
+.account-note{
+  margin-top:18px;padding:13px;background:#102541;border:1px solid var(--border);
+  border-radius:10px;color:#91a8c5;font-size:10px;line-height:1.6;
+}
+.account-logged{display:none;text-align:center;padding:30px 10px}
+.account-logged h3{font-size:21px;margin:12px 0 7px}
+.account-logged p{font-size:12px;color:var(--muted)}
+.profile-photo-label{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:20px;padding:12px 17px;border-radius:10px;background:#1b4d8b;
+  color:white;font-size:11px;font-weight:700;cursor:pointer;transition:.2s;
+}
+.profile-photo-label:hover{background:#2879ed;transform:translateY(-2px)}
+.profile-photo-label i{font-size:17px}
+#profilePhotoInput{display:none}
+.profile-photo-hint{font-size:10px!important;color:#8295af!important;line-height:1.6;margin-top:12px}
+.account-logout{
+  width:100%;margin-top:25px;padding:13px;border:1px solid rgba(255,100,120,.3);
+  background:rgba(255,80,100,.08);color:#ff8495;border-radius:10px;font-weight:700;
+}
+
+/* CHECKOUT */
+.checkout{position:fixed;inset:0;z-index:60;background:#071426;padding:25px;overflow-y:auto;display:none}
+.checkout.active{display:block;animation:slideUp .3s ease}
+.checkout-container{width:min(530px,100%);margin:30px auto}
+.checkout-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.checkout-top button{border:0;background:#142a46;color:white;border-radius:8px;padding:9px 12px}
+.checkout-container h2{font-size:26px;margin-bottom:8px}
+.checkout-container>p{color:var(--muted);font-size:12px;margin-bottom:25px}
+.checkout-card{background:#102039;border:1px solid var(--border);border-radius:14px;padding:19px;margin-bottom:15px}
+.checkout-card h3{font-size:14px;margin-bottom:16px}
+.form-group{margin-bottom:13px}
+.form-group:last-child{margin-bottom:0}
+.form-group label{display:block;font-size:11px;color:#a8b8ce;margin-bottom:8px}
+.form-group input{
+  width:100%;padding:13px;background:#09172a;border:1px solid #263d59;
+  border-radius:9px;color:white;outline:none;transition:.2s;
+}
+.form-group input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,133,255,.09)}
+.form-group input::placeholder{color:#647a96}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.address-note{display:flex;align-items:center;gap:8px;color:#83b7ff;font-size:10px;margin:-5px 0 16px}
+.address-note i{font-size:17px}
+.payment-option{
+  display:flex;align-items:center;gap:12px;padding:13px;background:#0b1a2d;
+  border:1px solid #263d59;border-radius:10px;margin-bottom:9px;cursor:pointer;
+}
+.payment-option.selected{border-color:var(--blue);background:#142b49}
+.payment-option i{font-size:23px;color:#70aaff}
+.payment-option strong{display:block;font-size:12px}
+.payment-option small{display:block;color:#8295af;font-size:10px;margin-top:4px}
+.payment-option input{accent-color:var(--blue);margin-left:auto}
+
+/* FORMULÁRIO DE CARTÃO */
+.card-payment-form{
+  display:none;
+  margin-top:15px;
+  padding:17px;
+  background:linear-gradient(145deg,#102b4b,#0a192c);
+  border:1px solid rgba(75,145,255,.28);
+  border-radius:13px;
+  animation:slideUp .35s ease;
+}
+.card-payment-form.active{display:block}
+.card-form-title{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:17px;
+}
+.card-form-title i{font-size:25px;color:#70aaff}
+.card-form-title strong{font-size:13px}
+.card-form-title small{display:block;color:#8295af;font-size:10px;margin-top:4px}
+.card-number-wrap{position:relative}
+.card-number-wrap i{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  font-size:23px;color:#70aaff;pointer-events:none;
+}
+.card-number-wrap input{padding-right:45px}
+.card-payment-form .form-group{margin-bottom:13px}
+.card-security-note{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:11px;margin-top:12px;background:rgba(49,133,255,.08);
+  border:1px solid rgba(49,133,255,.15);border-radius:9px;
+  color:#91add0;font-size:10px;line-height:1.5;
+}
+.card-security-note i{font-size:17px;color:#75adff;flex-shrink:0}
+
+.checkout-summary{display:flex;justify-content:space-between;margin:18px 0;font-size:13px}
+.checkout-summary strong{font-size:20px}
+.finish-button{width:100%;border:0;background:#3185ff;color:white;padding:15px;border-radius:10px;font-weight:800}
+.notice{text-align:center;color:#758ba7;font-size:10px;line-height:1.6;margin-top:14px}
+.toast{
+  position:fixed;z-index:100;left:50%;bottom:25px;transform:translate(-50%,20px);
+  opacity:0;visibility:hidden;background:#1a3658;border:1px solid #387dd1;
+  color:white;padding:13px 18px;border-radius:10px;font-size:12px;transition:.3s;white-space:nowrap;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:850px){
+  .products{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:38px 27px}
+  .features{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  header{height:65px}
+  .nav{padding:0 15px}
+  .nav-links{display:none}
+  .account-button,.cart-button{width:40px;height:40px;min-width:40px}
+  .account-button i,.cart-button i{font-size:22px}
+  main{padding:0 14px 50px}
+  .hero{min-height:350px;padding:30px 23px;margin-top:15px}
+  .hero-visual{position:absolute;right:-60px;bottom:-20px;opacity:.27}
+  .hero-content{max-width:100%}
+  .hero h1{font-size:39px}
+  .section-heading{align-items:stretch;flex-direction:column}
+  .search-box{width:100%}
+  .products{gap:11px}
+  .product-image{height:155px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:13px}
+  .price{font-size:17px}
+  .add-button{padding:11px 6px;font-size:10px}
+  .checkout{padding:15px}
+}
+@media(max-width:380px){.form-row{grid-template-columns:1fr}}
+
+.promo-slider{position:relative;width:100%;height:180px;margin-top:22px;border-radius:19px;overflow:hidden;isolation:isolate;touch-action:pan-y;box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.promo-track{display:flex;width:100%;height:100%;transition:transform .75s cubic-bezier(.22,.8,.25,1)}
+.promo-slide{position:relative;min-width:100%;height:100%;padding:25px 35px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.promo-slide::before{content:"";position:absolute;width:230px;height:230px;right:10%;top:-110px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025);pointer-events:none}
+.promo-slide::after{content:"";position:absolute;width:150px;height:150px;right:25%;bottom:-115px;border-radius:50%;background:rgba(255,255,255,.12);filter:blur(2px)}
+.promo-slide.blue{background:linear-gradient(110deg,#1455ad,#267fe9 65%,#54a5ff)}
+.promo-slide.purple{background:linear-gradient(110deg,#5425a8,#783de0 65%,#a66bff)}
+.promo-slide.green{background:linear-gradient(110deg,#087d70,#0ca78e 65%,#36c9a7)}
+.promo-content{position:relative;z-index:2;max-width:65%}
+.promo-label{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;letter-spacing:1.3px;padding:7px 10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);border-radius:30px;margin-bottom:12px}
+.promo-content h2{font-size:clamp(20px,3vw,29px);font-weight:900;letter-spacing:-1px;margin-bottom:7px}
+.promo-content p{color:rgba(255,255,255,.85);font-size:11px;line-height:1.6;max-width:390px}
+.promo-icon{position:relative;z-index:2;width:105px;height:105px;min-width:105px;display:grid;place-items:center;border-radius:25px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.23);backdrop-filter:blur(10px);transform:rotate(8deg);animation:promoFloat 3s ease-in-out infinite}
+.promo-icon i{font-size:55px;color:white;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
+@keyframes promoFloat{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.promo-slide.active .promo-label{animation:promoEnter .6s .08s both}
+.promo-slide.active h2{animation:promoEnter .65s .16s both}
+.promo-slide.active p{animation:promoEnter .65s .25s both}
+.promo-slide.active .promo-icon{animation:promoIconEnter .75s .1s both}
+@keyframes promoEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes promoIconEnter{from{opacity:0;transform:translateX(25px) scale(.8) rotate(15deg)}to{opacity:1;transform:translateX(0) scale(1) rotate(8deg)}}
+.promo-dots{position:absolute;z-index:5;bottom:13px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px}
+.promo-dot{width:7px;height:7px;padding:0;border:0;border-radius:20px;background:rgba(255,255,255,.48);transition:width .35s,background .35s,transform .35s}
+.promo-dot.active{width:23px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.4)}
+
+
+@media(max-width:560px){
+  header{height:65px}
+  .nav{padding:0 15px}
+  .nav-links{display:none}
+  .account-button,.cart-button{width:40px;height:40px;min-width:40px}
+  .account-button i,.cart-button i{font-size:22px}
+  main{padding:0 14px 50px}
+  .promo-slider{height:165px;margin-top:14px;border-radius:15px}
+  .promo-slide{padding:20px 18px 27px}
+  .promo-content{max-width:73%}
+  .promo-label{font-size:8px;margin-bottom:9px;padding:6px 8px}
+  .promo-content h2{font-size:20px;letter-spacing:-.7px}
+  .promo-content p{font-size:10px;max-width:230px}
+  .promo-icon{width:69px;height:69px;min-width:69px;border-radius:18px}
+  .promo-icon i{font-size:38px}
+  .promo-slide::before{right:-40px}
+  .promo-dots{bottom:9px}
+  .hero{min-height:350px;padding:30px 23px;margin-top:17px}
+  .hero-visual{position:absolute;right:-60px;bottom:-20px;opacity:.27}
+  .hero-content{max-width:100%}
+  .hero h1{font-size:39px}
+  .section-heading{align-items:stretch;flex-direction:column}
+  .search-box{width:100%}
+  .products{gap:11px}
+  .product-image{height:155px}
+  .product-info{padding:12px}
+  .product-info h3{font-size:13px}
+  .price{font-size:17px}
+  .add-button{padding:11px 6px;font-size:10px}
+  .checkout{padding:15px}
+}
+@media(max-width:380px){
+  .form-row{grid-template-columns:1fr}
+  .promo-content h2{font-size:18px}
+  .promo-content p{font-size:9px}
+  .promo-icon{width:59px;height:59px;min-width:59px}
+  .promo-icon i{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .promo-track,.promo-slide *{animation:none!important;transition:none!important}
+}
+
+.t7-purchase-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+}
+
+.t7-purchase-overlay.active {
+  display: flex;
+  animation: t7OverlayIn .35s ease forwards;
+}
+
+.t7-purchase-card {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px 23px 25px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(135,75,255,.16), transparent 42%),
+    #101014;
+  color: white;
+  text-align: center;
+  transform: translateY(35px) scale(.94);
+  opacity: 0;
+}
+
+.active .t7-purchase-card {
+  animation: t7CardIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.t7-purchase-close {
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  border: 0;
+  background: transparent;
+  color: #888;
+  font-size: 29px;
+  cursor: pointer;
+}
+
+.t7-success-icon {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 8px auto 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.t7-success-ring {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(46,220,140,.12);
+  border: 2px solid #35e59a;
+  box-shadow: 0 0 30px rgba(46,220,140,.2);
+  animation: t7SuccessPulse 2s infinite;
+}
+
+.t7-success-ring i {
+  color: #35e59a;
+  font-size: 43px;
+  animation: t7CheckIn .6s .2s backwards;
+}
+
+.t7-success-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a875ff;
+  box-shadow: 0 0 12px #a875ff;
+  animation: t7Particle 2.5s infinite;
+}
+
+.t7-success-particle:nth-child(2) {
+  top: 5px;
+  right: 8px;
+}
+
+.t7-success-particle:nth-child(3) {
+  bottom: 9px;
+  left: 3px;
+  animation-delay: .7s;
+}
+
+.t7-success-particle:nth-child(4) {
+  bottom: 4px;
+  right: 12px;
+  animation-delay: 1.2s;
+}
+
+.t7-purchase-label {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: rgba(46,220,140,.09);
+  color: #42e9a1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.t7-purchase-card h2 {
+  margin: 18px 0 9px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.t7-purchase-description {
+  margin: 0 auto 23px;
+  max-width: 300px;
+  color: #9999a5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.t7-purchase-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px;
+  text-align: left;
+  border: 1px solid rgba(150,110,255,.2);
+  border-radius: 17px;
+  background: rgba(132,83,255,.07);
+}
+
+.t7-info-icon {
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(151,105,255,.17);
+  color: #b794ff;
+  font-size: 22px;
+}
+
+.t7-purchase-info strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.t7-purchase-info p {
+  margin: 0;
+  color: #a2a2ae;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.t7-purchase-details {
+  margin-top: 17px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 16px;
+  background: rgba(255,255,255,.025);
+}
+
+.t7-purchase-details div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.t7-purchase-details div + div {
+  margin-top: 15px;
+}
+
+.t7-purchase-details span {
+  color: #777783;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.t7-purchase-details strong {
+  color: #e8e8ed;
+  font-size: 11px;
+}
+
+.t7-purchase-details .t7-approved {
+  color: #40e6a0;
+}
+
+.t7-approved i {
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.t7-purchase-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 17px 0;
+  text-align: left;
+  color: #858591;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.t7-purchase-notice i {
+  color: #a77bff;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.t7-purchase-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #8552ff, #a65bff);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 7px 25px rgba(135,75,255,.23);
+  transition: .25s;
+}
+
+.t7-purchase-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.t7-purchase-button i {
+  margin-left: 7px;
+  vertical-align: middle;
+  font-size: 18px;
+}
+
+.t7-purchase-footer {
+  display: block;
+  margin-top: 21px;
+  color: #555560;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+@keyframes t7OverlayIn {
+  to { opacity: 1; }
+}
+
+@keyframes t7CardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes t7SuccessPulse {
+  50% { box-shadow: 0 0 40px rgba(46,220,140,.35); }
+}
+
+@keyframes t7CheckIn {
+  from { transform: scale(.3) rotate(-35deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes t7Particle {
+  0%, 100% { transform: scale(.6); opacity: .4; }
+  50% { transform: scale(1.5); opacity: 1; }
+}
+
+@media (max-width: 380px) {
+  .t7-purchase-card {
+    padding: 27px 17px 22px;
+  }
+
+  .t7-purchase-card h2 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t7-purchase-overlay *,
+  .t7-purchase-overlay {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.telegram-bottom-promo{
+  position:fixed;z-index:95;right:14px;
+  bottom:calc(76px + env(safe-area-inset-bottom));
+  width:46px;height:46px;padding:0;margin:0;
+  display:block;border:0;border-radius:50%;background:transparent;
+  box-shadow:0 4px 16px #0008;
+  animation:telegramPromoIn .45s ease both;
+  -webkit-tap-highlight-color:transparent;
+}
+.telegram-promo-link{
+  display:block;width:46px;height:46px;padding:0;margin:0;
+  border:0;border-radius:50%;background:transparent;
+  text-decoration:none;overflow:hidden;
+  transition:transform .18s ease,filter .18s ease;
+}
+.telegram-promo-link img{display:block;width:100%;height:100%;object-fit:contain}
+.telegram-promo-link:active{transform:scale(.9);filter:brightness(1.12)}
+@keyframes telegramPromoIn{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(min-width:700px){.telegram-bottom-promo{right:22px;left:auto}}
+
+.whatsapp-bottom-promo {
+  position: fixed;
+  z-index: 95;
+  right: 14px;
+  bottom: calc(130px + env(safe-area-inset-bottom));
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  margin: 0;
+  display: block;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  animation: telegramPromoIn .45s ease both;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.whatsapp-promo-link {
+  display: block;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  text-decoration: none;
+  overflow:hidden;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.whatsapp-promo-link img {
+  display: block;
+  width:100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.whatsapp-promo-link:active {
+  transform: scale(.9);
+  filter: brightness(1.12);
+}
+
+@media(min-width:700px) {
+  .whatsapp-bottom-promo {
+    right: 22px;
+    left: auto;
+  }
+}
+
+
+/* TEMA PRETO */
+:root{
+  --blue:#c8c8c8;
+  --dark:#080808;
+  --card:#141414;
+  --muted:#929292;
+  --border:rgba(255,255,255,.10);
+}
+body{background:#080808}
+header{background:rgba(8,8,8,.96);border-bottom-color:#242424}
+.account-button,.cart-button,.search-box,.filter,.feature,
+.product,.checkout-card,.cart-panel,.account-panel{
+  background-color:#141414;
+}
+.product-image{background:linear-gradient(145deg,#1b1b1b,#090909)}
+.filters .filter:hover,.filters .filter.active,
+.account-tabs button.active{background:#303030;border-color:#666;color:#fff}
+.search-box{border-color:#303030;background:#111}
+.search-box i,.feature i,.account-tabs button.active{color:#e0e0e0}
+.search-box:focus-within{border-color:#777;box-shadow:0 0 0 3px rgba(255,255,255,.07)}
+.hero{background:radial-gradient(circle at 80% 50%,rgba(255,255,255,.10),transparent 36%),linear-gradient(115deg,#202020,#090909 65%,#171717);border-color:#303030}
+.hero-tag{background:rgba(255,255,255,.08);color:#ddd}
+.hero h1 span{color:#d0d0d0}
+.hero-button,.add-button,.checkout-button,.account-submit,.finish-button{
+  background:#292929;color:#fff;border:1px solid #454545;
+}
+.hero-button:hover,.add-button:hover,.checkout-button:hover,
+.account-submit:hover,.finish-button:hover{background:#414141}
+.promo-slide.blue{background:linear-gradient(110deg,#1455ad,#267fe9 65%,#54a5ff)}
+.promo-slide.purple{background:linear-gradient(110deg,#5425a8,#783de0 65%,#a66bff)}
+.promo-slide.green{background:linear-gradient(110deg,#087d70,#0ca78e 65%,#36c9a7)}
+.price small,.product-info small{color:#aaa}
+.product-tag{background:#353535;color:#fff}
+.cart-count{background:linear-gradient(135deg,#9333ea,#6d28d9)!important;color:#fff!important;box-shadow:0 2px 9px rgba(147,51,234,.45)}
+
+/* BUSCA: fica logo abaixo do cabeçalho quando a página é rolada */
+.search-sticky-wrap{
+  position:sticky;
+  top:76px;
+  z-index:19;
+  padding:9px 0 12px;
+  margin:0 0 8px;
+  background:rgba(8,8,8,.97);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.search-sticky-wrap .search-box{
+  width:100%;
+  max-width:100%;
+  border-radius:12px;
+  background:#111;
+  border:1px solid #383838;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);
+  animation:searchDropIn .65s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes searchDropIn{
+  from{opacity:0;transform:translateY(-13px) scale(.985);filter:blur(4px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+
+/* SOMENTE ANIMAÇÃO DE ENTRADA — cores e aparência originais preservadas */
+.telegram-bottom-promo,
+.whatsapp-bottom-promo{
+  animation:socialEntrance .75s cubic-bezier(.2,.8,.2,1) both;
+}
+.telegram-bottom-promo{animation-delay:.12s}
+.whatsapp-bottom-promo{animation-delay:.28s}
+@keyframes socialEntrance{
+  from{opacity:0;transform:translateY(18px) scale(.88)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:560px){
+  .search-sticky-wrap{top:65px;padding:8px 0 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .telegram-bottom-promo,.whatsapp-bottom-promo,.search-sticky-wrap .search-box{
+    animation:none!important;
+  }
+}
+
+/* Painel de conta permanece preto, com campos em grafite */
+.account-panel{
+  background:#090909!important;color:#f5f5f5!important;
+  border-left:1px solid #292929!important;
+}
+.account-panel .panel-head{border-color:#292929!important}
+.account-panel .account-intro p,
+.account-panel .account-logged p{color:#a3a3a3!important}
+.account-panel .account-tabs{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;background:#171717!important;border:1px solid #303030;
+  padding:5px;border-radius:12px;overflow:hidden;
+}
+.account-panel .account-tabs::before{
+  content:"";position:absolute;z-index:-1;left:5px;top:5px;bottom:5px;
+  width:calc(50% - 9px);border-radius:8px;background:#343434;
+  box-shadow:0 2px 9px rgba(0,0,0,.3);
+  transform:translateX(0);
+  transition:transform .48s cubic-bezier(.22,.8,.25,1);
+}
+.account-panel .account-tabs:has(#registerTab.active)::before{
+  transform:translateX(calc(100% + 8px));
+}
+.account-panel .account-tabs button{
+  position:relative;z-index:1;background:transparent!important;
+  color:#a3a3a3!important;border:0!important;
+  transition:color .35s ease,letter-spacing .35s ease;
+}
+.account-panel .account-tabs button.active{
+  color:#fff!important;letter-spacing:.15px;
+}
+.account-panel .account-form{
+  animation:accountFormArrive .48s cubic-bezier(.22,.8,.25,1) both;
+}
+@keyframes accountFormArrive{
+  from{opacity:0;transform:translateY(9px);filter:blur(2px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.account-panel .form-group label{color:#dedede!important}
+.account-panel .form-group input,
+.account-panel input:not([type="file"]){
+  background:#1b1b1b!important;color:#f5f5f5!important;
+  border:1px solid #3a3a3a!important;border-radius:9px!important;
+  outline:none;transition:border-color .25s,background .25s,box-shadow .25s;
+}
+.account-panel .form-group input::placeholder{color:#858585!important}
+.account-panel .form-group input:focus{
+  background:#222!important;border-color:#8b8b8b!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.07)!important;
+}
+.account-panel .account-submit{
+  background:#f2f2f2!important;color:#111!important;
+  transition:transform .25s,background .25s,box-shadow .25s;
+}
+.account-panel .account-submit:hover{
+  background:#fff!important;transform:translateY(-2px);
+  box-shadow:0 7px 20px rgba(255,255,255,.09);
+}
+.account-panel .account-note{background:#171717!important;color:#aaa!important;border-color:#303030!important}
+.account-panel .close-button{background:#222!important;color:#fff!important}
+.account-panel .account-avatar{border-color:#333!important}
+.account-panel .profile-photo-label{background:#303030!important;color:#fff!important}
+.account-panel .account-logout{background:#241416!important}
+
+/* Respeita usuários que reduziram animações */
+@media(prefers-reduced-motion:reduce){
+  .account-panel .account-tabs::before,.account-panel .account-tabs button,
+  .account-panel .account-form,.account-panel .account-submit{transition:none!important;animation:none!important}
+}
+
+
+
+/* Alterações isoladas: populares, carrinho e botões de adicionar */
+.popular-section{max-width:1200px;margin:30px auto 42px;padding:0 22px}
+.popular-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.popular-eyebrow{font-size:9px;font-weight:800;letter-spacing:1.8px;color:#b78cff}
+.popular-heading h2{font-size:24px;margin:6px 0}
+.popular-heading p{font-size:12px;color:#999}
+.popular-explore{display:inline-flex;align-items:center;gap:7px;color:#d9c4ff;font-size:11px;font-weight:800;padding:11px 15px;border:1px solid rgba(166,110,255,.35);border-radius:10px;background:rgba(112,55,190,.12);white-space:nowrap}
+.popular-track{display:flex;gap:14px;overflow-x:auto;padding:3px 2px 14px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.popular-track::-webkit-scrollbar{height:5px}.popular-track::-webkit-scrollbar-thumb{background:#6337a0;border-radius:9px}
+.popular-card{flex:0 0 220px;min-width:0;overflow:hidden;background:linear-gradient(155deg,#21152e,#111);border:1px solid rgba(167,112,255,.32);border-radius:15px;scroll-snap-align:start;animation:popularEnter .55s both}
+.popular-card:nth-child(2){animation-delay:.07s}.popular-card:nth-child(3){animation-delay:.14s}.popular-card:nth-child(4){animation-delay:.21s}
+@keyframes popularEnter{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+.popular-photo{height:155px;position:relative;overflow:hidden;background:#090909}
+.popular-photo img{width:100%;height:100%;display:block;object-fit:cover}
+.popular-badge{position:absolute;z-index:1;top:10px;left:10px;background:#7c3aed;color:white;border-radius:6px;padding:5px 8px;font-size:8px;font-weight:900;letter-spacing:.5px}
+.popular-info{padding:13px}.popular-info small{font-size:9px;color:#c5a2ff;font-weight:800}.popular-info h3{font-size:14px;margin:6px 0}.popular-info p{font-size:10px;line-height:1.5;color:#aaa;min-height:30px}.popular-info strong{display:block;font-size:16px;margin:10px 0}
+.popular-add{width:100%;border:0;border-radius:8px;padding:10px;color:#fff;font-size:10px;font-weight:800;background:linear-gradient(110deg,#6d28d9,#9333ea 55%,#4f46e5);box-shadow:0 5px 14px rgba(109,40,217,.2)}
+.popular-add:active{transform:scale(.98)}
+.add-button{background:linear-gradient(110deg,#6d28d9,#9333ea 55%,#4f46e5)!important;border:1px solid rgba(196,160,255,.3)!important;color:#fff!important;box-shadow:0 5px 14px rgba(109,40,217,.18)}
+.add-button:hover{filter:brightness(1.13)}
+.cart-panel{background:linear-gradient(160deg,#171020,#101010)!important;border-left:1px solid rgba(168,110,255,.28)}
+.cart-panel .panel-head{border-bottom-color:rgba(168,110,255,.22)}
+.cart-panel .panel-head h2 i{color:#b78cff}
+.cart-items{padding-top:10px}
+.cart-item{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.cart-item img{width:76px;height:76px;object-fit:cover;background:#21152e;border:1px solid rgba(168,110,255,.2)}
+.cart-item-info strong{font-size:13px}.cart-item-info small{color:#c4a5ff}
+.quantity button{background:#51258a;border:1px solid rgba(206,174,255,.2)}
+.cart-total{border-top:1px solid rgba(168,110,255,.25);padding-top:16px}
+.cart-total:before{content:"Your selection is reserved in this cart";display:block;color:#bba5d7;font-size:10px;margin-bottom:12px}
+.cart-total .total-line strong{color:#d7baff}
+@media(max-width:600px){.popular-section{padding:0 15px;margin:24px auto 32px}.popular-heading{align-items:flex-start;flex-direction:column}.popular-heading h2{font-size:21px}.popular-card{flex-basis:190px}.popular-photo{height:140px}}
+
+.cart-item-count{display:block;color:#aa91c8;font-size:10px;margin-top:5px}\n
+/* Ajustes solicitados: fundo preto, botões sem ícone de +, carrinho informativo e checkout branco */
+html,body{background:#000!important}
+body{background-color:#000!important}
+main,main>section, .popular-section{background-color:transparent}
+.add-button i,.popular-add i,.add-button .bx-plus,.popular-add .bx-plus{display:none!important}
+.add-button::before,.add-button::after,.popular-add::before,.popular-add::after{content:none!important;display:none!important}
+
+/* Carrinho: informações mais claras e organizadas */
+.cart-panel{
+  background:linear-gradient(160deg,#17121d 0%,#0b0b0d 58%,#050505 100%)!important;
+  color:#f7f3fb!important;
+}
+.cart-panel .panel-head{padding-bottom:17px}
+.cart-panel .panel-head h2{font-size:20px;letter-spacing:.1px}
+.cart-item-count{font-size:11px!important;color:#c6a9ee!important}
+.cart-empty{padding:48px 15px!important;color:#bdb5c8!important}
+.cart-empty::after{
+  content:"Add a smartphone to see its details, quantity and order total here.";
+  display:block;max-width:230px;margin:12px auto 0;color:#91889d;font-size:11px;line-height:1.6;
+}
+.cart-item{gap:13px!important;padding:15px 0!important}
+.cart-item img{width:82px!important;height:86px!important;border-radius:11px!important;object-fit:cover!important}
+.cart-item-info{min-width:0}
+.cart-item-info strong{display:block;font-size:13px!important;color:#fff;line-height:1.35}
+.cart-item-info small{font-size:11px!important;color:#c5a3ef!important}
+.quantity{gap:10px!important}
+.quantity span{min-width:15px;text-align:center;font-weight:800}
+.quantity button{width:27px!important;height:27px!important;background:#482477!important;border:1px solid #8055b2!important}
+.remove-item{font-size:19px!important;padding:5px}
+.cart-total{padding-top:17px!important}
+.cart-total:before{
+  content:"ORDER SUMMARY  ·  Review your items before checkout";
+  color:#c6b1df!important;font-size:9px!important;letter-spacing:.6px;font-weight:800;
+  line-height:1.5;margin-bottom:14px!important;
+}
+.cart-total .total-line{align-items:center;margin-bottom:14px}
+.cart-total .total-line span{color:#cfc6d8;font-size:12px}
+.cart-total .total-line strong{font-size:23px!important;color:#fff!important}
+.cart-panel .checkout-button{
+  background:linear-gradient(110deg,#6d28d9,#9333ea 55%,#4f46e5)!important;
+  color:#fff!important;border:0!important;box-shadow:0 7px 20px rgba(109,40,217,.22);
+}
+.cart-panel .checkout-button:hover{filter:brightness(1.1)}
+
+/* Checkout totalmente branco, sem acentos azuis */
+.checkout{
+  background:#fff!important;color:#171717!important;
+}
+.checkout-container,.checkout-container h2,.checkout-card h3,
+.checkout-summary,.checkout-summary strong{color:#171717!important}
+.checkout-container>p{color:#666!important}
+.checkout-top button{
+  background:#f0f0f0!important;color:#222!important;border:1px solid #ddd!important;
+}
+.checkout-card{
+  background:#fff!important;color:#171717!important;border:1px solid #e5e5e5!important;
+  box-shadow:0 5px 20px rgba(0,0,0,.045);
+}
+.checkout-card h3 i{color:#555!important}
+.checkout .form-group label{color:#444!important}
+.checkout .form-group input{
+  background:#fff!important;color:#171717!important;border:1px solid #d8d8d8!important;
+}
+.checkout .form-group input::placeholder{color:#999!important}
+.checkout .form-group input:focus{
+  border-color:#777!important;box-shadow:0 0 0 3px rgba(0,0,0,.07)!important;
+}
+.checkout .address-note{color:#555!important}
+.checkout .address-note i{color:#555!important}
+.checkout .payment-option{
+  background:#fafafa!important;border:1px solid #dedede!important;color:#171717!important;
+}
+.checkout .payment-option.selected{background:#f1f1f1!important;border-color:#888!important}
+.checkout .payment-option i{color:#444!important}
+.checkout .payment-option small{color:#777!important}
+.checkout .payment-option input{accent-color:#333!important}
+.checkout .card-payment-form{
+  background:#fafafa!important;border:1px solid #dedede!important;color:#171717!important;
+}
+.checkout .card-form-title i,.checkout .card-number-wrap i{color:#555!important}
+.checkout .card-form-title small{color:#777!important}
+.checkout .card-security-note{
+  background:#f4f4f4!important;border:1px solid #e4e4e4!important;color:#555!important;
+}
+.checkout .card-security-note i{color:#555!important}
+.checkout .finish-button{
+  background:#171717!important;color:#fff!important;border:1px solid #171717!important;
+}
+.checkout .finish-button:hover{background:#333!important}
+.checkout .notice{color:#777!important}
+.checkout .checkout-summary{border-color:#e5e5e5!important}
+
+
+/* T7 — carrossel infinito dos populares e indicação de parcelas */
+.popular-marquee-viewport{
+  width:100%;
+  overflow:hidden;
+  touch-action:pan-y;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.popular-marquee-viewport.is-dragging{cursor:grabbing}
+.popular-track{
+  width:max-content!important;
+  max-width:none!important;
+  overflow:visible!important;
+  scroll-snap-type:none!important;
+  overscroll-behavior:initial!important;
+  will-change:transform;
+}
+.popular-track .popular-card{scroll-snap-align:none;flex-shrink:0}
+.popular-card .installment-note,
+.product .installment-note{
+  display:block;
+  margin-top:5px;
+  color:#c6a9ee;
+  font-size:10px;
+  line-height:1.45;
+  font-weight:600;
+}
+.installment-note strong{display:inline;color:#e2d2ff;font-size:inherit;margin:0}
+.installment-control{
+  margin:12px 0 2px;
+  padding:13px;
+  border:1px solid rgba(168,110,255,.22);
+  border-radius:10px;
+  background:rgba(109,40,217,.08);
+}
+.installment-control label{
+  display:block;
+  margin-bottom:8px;
+  color:#cbb4ec;
+  font-size:11px;
+  font-weight:700;
+}
+.installment-control select{
+  width:100%;
+  padding:12px;
+  color:#fff;
+  background:#171020;
+  border:1px solid rgba(168,110,255,.35);
+  border-radius:8px;
+  outline:none;
+  font:inherit;
+  font-size:12px;
+}
+.installment-result{
+  margin-top:9px;
+  color:#e2d2ff;
+  font-size:12px;
+  font-weight:700;
+}
+.installment-disclaimer{
+  display:block;
+  margin-top:5px;
+  color:#9688a8;
+  font-size:9px;
+  line-height:1.5;
+}
+@media(prefers-reduced-motion:reduce){
+  .popular-track{scroll-behavior:auto}
+}
+
+
+
+/* Botão de acompanhamento do pedido pelo WhatsApp */
+.t7-whatsapp-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:0 0 11px;
+  text-align:center;
+  text-decoration:none;
+  background:linear-gradient(110deg,#128c4a,#20b85e);
+  box-shadow:0 7px 25px rgba(32,184,94,.20);
+}
+.t7-whatsapp-button:hover{filter:brightness(1.1)}
+.t7-whatsapp-button i{font-size:19px;margin:0}
+
+</style>
+</head>
+
+<body>
+<div class="t7-purchase-overlay" id="t7PurchaseOverlay">
+
+  <div class="t7-purchase-card">
+
+    <button class="t7-purchase-close" id="t7PurchaseClose">
+      &times;
+    </button>
+
+    <div class="t7-success-icon">
+      <div class="t7-success-ring">
+        <i class='bx bx-check'></i>
+      </div>
+      <span class="t7-success-particle"></span>
+      <span class="t7-success-particle"></span>
+      <span class="t7-success-particle"></span>
+    </div>
+
+    <span class="t7-purchase-label">
+      PAGAMENTO CONFIRMADO
+    </span>
+
+    <h2>Compra aprovada!</h2>
+
+    <p class="t7-purchase-description">
+      Seu pagamento foi processado com sucesso.
+      Agradecemos por escolher a T7 Store!
+    </p>
+
+    <div class="t7-purchase-info">
+
+      <div class="t7-info-icon">
+        <i class='bx bx-envelope'></i>
+      </div>
+
+      <div>
+        <strong>Confira seu e-mail</strong>
+        <p>
+          Você receberá um e-mail com mais informações
+          sobre sua compra, os detalhes do pedido e os próximos passos.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="t7-purchase-details">
+      <div>
+        <span>STATUS DO PEDIDO</span>
+        <strong class="t7-approved">
+          <i class='bx bxs-check-circle'></i>
+          Aprovado
+        </strong>
+      </div>
+
+      <div>
+        <span>INFORMAÇÕES DE ENTREGA</span>
+        <strong>Por e-mail</strong>
+      </div>
+
+      <div>
+        <span>STORE</span>
+        <strong>T7 Store</strong>
+      </div>
+    </div>
+
+    <div class="t7-purchase-notice">
+      <i class='bx bx-info-circle'></i>
+      <span>
+        Se não encontrar nosso e-mail, confira a caixa de spam ou lixo eletrônico.
+      </span>
+    </div>
+
+    <div class="t7-purchase-notice">
+      <i class='bx bx-info-circle'></i>
+      <span>Quer confirmar seu pedido e acompanhar a entrega? Envie uma mensagem ao vendedor pelo WhatsApp.</span>
+    </div>
+
+    <a class="t7-purchase-button t7-whatsapp-button" id="t7WhatsAppTrack"
+       href="https://wa.me/258877308201" target="_blank" rel="noopener">
+      <i class='bx bxl-whatsapp'></i> Acompanhar meu aparelho pelo WhatsApp
+    </a>
+
+    <button class="t7-purchase-button" id="t7PurchaseContinue">
+      Continuar comprando
+      <i class='bx bx-right-arrow-alt'></i>
+    </button>
+
+    <span class="t7-purchase-footer">
+      OBRIGADO POR COMPRAR NA T7
+    </span>
+
+  </div>
+</div>
+
+<header>
+<nav class="nav">
+  <a href="#" class="logo">T7<span>STORE.</span></a>
+  <div class="nav-links">
+    <a href="#">Início</a>
+    <a href="#produtos">Smartphones</a>
+    <a href="#vantagens">Vantagens</a>
+  </div>
+  <div class="nav-actions">
+    <button class="account-button" id="accountButton" style="overflow: hidden;" onclick="openAccount()" aria-label="Minha conta">
+      <i class="bx bx-user-circle" id="accountButtonIcon"></i>
+      <img id="accountButtonPhoto" alt="Foto do perfil">
+    </button>
+    <button class="cart-button" onclick="openCart()">
+      <i class="bx bx-shopping-bag"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+</header>
+<main>
+<section class="promo-slider" id="promoSlider" aria-label="Informações da loja">
+  <div class="promo-track" id="promoTrack">
+    <article class="promo-slide blue active">
+      <div class="promo-content">
+        <span class="promo-label"><i class="bx bx-bolt-circle"></i> EXPERIÊNCIA T7 STORE</span>
+        <h2>Tecnologia e estilo em perfeita harmonia.</h2>
+        <p>Descubra smartphones feitos para deixar seu dia a dia mais inteligente e conectado.</p>
+      </div>
+      <div class="promo-icon"><i class="bx bx-mobile-alt"></i></div>
+    </article>
+    <article class="promo-slide purple">
+      <div class="promo-content">
+        <span class="promo-label"><i class="bx bx-star"></i> SUA PRÓXIMA ESCOLHA</span>
+        <h2>Encontre o aparelho ideal para você.</h2>
+        <p>Explore marcas, modelos e recursos. Escolha o smartphone que combina com seu estilo.</p>
+      </div>
+      <div class="promo-icon"><i class="bx bx-devices"></i></div>
+    </article>
+    <article class="promo-slide green">
+      <div class="promo-content">
+        <span class="promo-label"><i class="bx bx-shield-quarter"></i> COMPRE COM CONFIANÇA</span>
+        <h2>Sua experiência é importante.</h2>
+        <p>Tenha uma experiência de compra simples, com carrinho organizado e finalização prática.</p>
+      </div>
+      <div class="promo-icon"><i class="bx bx-package"></i></div>
+    </article>
+  </div>
+  <div class="promo-dots" id="promoDots">
+    <button class="promo-dot active" aria-label="Mostrar banner 1" data-slide="0"></button>
+    <button class="promo-dot" aria-label="Mostrar banner 2" data-slide="1"></button>
+    <button class="promo-dot" aria-label="Mostrar banner 3" data-slide="2"></button>
+  </div>
+</section>
+
+<!--section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag"><i class="bx bx-check-circle"></i> TECHNOLOGY FOR YOUR LIFE</div>
+    <h1>Find your next <span>smartphone.</span></h1>
+    <p>Discover technology, style and performance. Choose your next device at T7 Store.</p>
+    <a href="#produtos" class="hero-button">Explore products <i class="bx bx-right-arrow-alt"></i></a>
+  </div>
+  <div class="hero-visual"><div class="hero-phone">
+    <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600" alt="Smartphone">
+  </div></div>
+</section-->
+
+<section class="popular-section" id="popular">
+  <div class="popular-heading">
+    <div>
+      <span class="popular-eyebrow">SELEÇÃO T7 STORE</span>
+      <h2>Smartphones populares</h2>
+      <p>Conheça os modelos mais procurados.</p>
+    </div>
+    <a class="popular-explore" href="#produtos">Ver todos os produtos <i class="bx bx-right-arrow-alt"></i></a>
+  </div>
+  <div class="popular-track">
+    <article class="popular-card">
+      <div class="popular-photo"><span class="popular-badge">POPULAR</span><img src="./cllr/c4639271-224d-f559-c903-2fad58c9f0be.jpeg" alt="iPhone 15"></div>
+      <div class="popular-info"><small>APPLE</small><h3>iPhone 15</h3><p>128GB · Design premium · Câmera potente</p><strong>R$ 3.499,00</strong><button type="button" class="popular-add" data-popular-product="iPhone 15">Adicionar ao carrinho</button></div>
+    </article>
+    <article class="popular-card">
+      <div class="popular-photo"><span class="popular-badge">POPULAR</span><img src="./cllr/f24324bd-ba01-af06-17f0-9257e8711c9a.jpeg" alt="Galaxy S24"></div>
+      <div class="popular-info"><small>SAMSUNG</small><h3>Galaxy S24</h3><p>256GB · Tela dinâmica · Câmera potente</p><strong>R$ 3.299,00</strong><button type="button" class="popular-add" data-popular-product="Galaxy S24">Adicionar ao carrinho</button></div>
+    </article>
+    <article class="popular-card">
+      <div class="popular-photo"><span class="popular-badge">POPULAR</span><img src="./cllr/5708f8a8-9f20-55bf-e795-c2d7b7a55fac.jpeg" alt="Redmi Note 14 Pro"></div>
+      <div class="popular-info"><small>XIAOMI</small><h3>Redmi Note 14 Pro</h3><p>256GB · Câmera avançada · Tela incrível</p><strong>R$ 1.999,00</strong><button type="button" class="popular-add" data-popular-product="Redmi Note 14 Pro">Adicionar ao carrinho</button></div>
+    </article>
+    <article class="popular-card">
+      <div class="popular-photo"><span class="popular-badge">POPULAR</span><img src="./moto/826aa28c-3d13-9068-d70b-90fe88f6d32f.jpeg" alt="Edge 50 Pro"></div>
+      <div class="popular-info"><small>MOTOROLA</small><h3>Edge 50 Pro</h3><p>256GB · Design elegante · Carregamento rápido</p><strong>R$ 2.399,00</strong><button type="button" class="popular-add" data-popular-product="Edge 50 Pro">Adicionar ao carrinho</button></div>
+    </article>
+  </div>
+</section>
+
+
+<section class="features" id="vantagens">
+  <div class="feature"><i class="bx bx-shield-quarter"></i><div><strong>Compra segura</strong><small>Finalização de compra protegida</small></div></div>
+  <div class="feature"><i class="bx bx-package"></i><div><strong>Entrega cuidadosa</strong><small>Acompanhamento do pedido e suporte</small></div></div>
+  <div class="feature"><i class="bx bx-headphone"></i><div><strong>Atendimento ao cliente</strong><small>Estamos aqui para ajudar</small></div></div>
+</section>
+
+<section id="produtos">
+  <div class="section-heading">
+    <div><h2>Smartphones em destaque</h2><p>20 smartphones selecionados para você.</p></div>
+  </div>
+  <div class="search-sticky-wrap">
+    <div class="search-box"><i class="bx bx-search"></i><input type="search" id="searchInput" placeholder="Buscar smartphones..."></div>
+  </div>
+  <div class="filters">
+    <button class="filter active" data-brand="All">Todos os aparelhos</button>
+    <button class="filter" data-brand="Apple">Apple</button>
+    <button class="filter" data-brand="Samsung">Samsung</button>
+    <button class="filter" data-brand="Xiaomi">Xiaomi</button>
+    <button class="filter" data-brand="Motorola">Motorola</button>
+  </div>
+  <div class="products" id="productsGrid"></div>
+  <div class="no-results" id="noResults"><i class="bx bx-search" style="font-size:35px"></i><p>Nenhum smartphone encontrado.</p></div>
+</section>
+</main>
+<main>
+<!--section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag"><i class="bx bx-check-circle"></i> TECHNOLOGY FOR YOUR LIFE</div>
+    <h1>Find your next <span>smartphone.</span></h1>
+    <p>Discover technology, style and performance. Choose your next device at T7 Store.</p>
+    <a href="#produtos" class="hero-button">Explore products <i class="bx bx-right-arrow-alt"></i></a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-phone">
+      <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600" alt="Smartphone">
+    </div>
+  </div>
+</section>
+
+<section class="features" id="vantagens">
+  <div class="feature"><i class="bx bx-shield-quarter"></i><div><strong>Compra segura</strong><small>Finalização de compra protegida</small></div></div>
+  <div class="feature"><i class="bx bx-package"></i><div><strong>Entrega cuidadosa</strong><small>Acompanhamento do pedido e suporte</small></div></div>
+  <div class="feature"><i class="bx bx-headphone"></i><div><strong>Atendimento ao cliente</strong><small>Estamos aqui para ajudar</small></div></div>
+</section>
+
+<section id="produtos">
+  <div class="section-heading">
+    <div><h2>Smartphones em destaque</h2><p>20 smartphones selecionados para você.</p></div>
+    <div class="search-box">
+      <i class="bx bx-search"></i>
+      <input type="search" id="searchInput" placeholder="Buscar smartphones...">
+    </div>
+  </div>
+  <div class="filters">
+    <button class="filter active" data-brand="All">Todos os aparelhos</button>
+    <button class="filter" data-brand="Apple">Apple</button>
+    <button class="filter" data-brand="Samsung">Samsung</button>
+    <button class="filter" data-brand="Xiaomi">Xiaomi</button>
+    <button class="filter" data-brand="Motorola">Motorola</button>
+  </div>
+  <div class="products" id="productsGrid"></div>
+  <div class="no-results" id="noResults"><i class="bx bx-search" style="font-size:35px"></i><p>Nenhum smartphone encontrado.</p></div>
+</section>
+</main-->
+
+<footer>
+  <strong>T7 STORE.</strong> — Technology and style in one place.
+  <br><br>© 2026 T7 Store. Todos os direitos reservados.
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart();closeAccount()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="panel-head">
+    <div><h2><i class="bx bx-shopping-bag"></i> Seu carrinho</h2><small id="cartItemCount" class="cart-item-count">Seus produtos</small></div>
+    <button class="close-button" onclick="closeCart()"><i class="bx bx-x"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-total">
+    <div class="total-line"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+    <button class="checkout-button" onclick="openCheckout()">Continuar para o pagamento <!--i class="bx bx-right-arrow-alt"></i--></button>
+  </div>
+</aside>
+
+<aside class="account-panel" id="accountPanel">
+  <div class="panel-head">
+    <h2>
+      Minha conta</h2>
+    <button class="close-button" onclick="closeAccount()"><i class="bx bx-x"></i></button>
+  </div>
+
+  <div class="account-content" id="accountForms">
+    <div class="account-intro">
+      <div class="account-avatar"><i class="bx bx-user"></i></div>
+      <h3>Bem-vindo à T7 Store</h3>
+      <p>Entre ou crie uma conta para personalizar sua experiência de compra.</p>
+    </div>
+
+    <div class="account-tabs">
+      <button class="active" id="loginTab" onclick="switchAccountTab('login')">Entrar</button>
+      <button id="registerTab" onclick="switchAccountTab('register')">Criar conta</button>
+    </div>
+
+    <form class="account-form" id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Endereço de e-mail</label>
+        <input type="email" id="loginEmail" required placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Senha</label>
+        <input type="password" id="loginPassword" required placeholder="Sua senha">
+      </div>
+      <button class="account-submit" type="submit">Sign in
+      </button>
+    </form>
+
+    <form class="account-form" id="registerForm" style="display:none">
+      <div class="form-group">
+        <label for="registerName">Nome completo</label>
+        <input type="text" id="registerName" required placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label for="registerEmail">Endereço de e-mail</label>
+        <input type="email" id="registerEmail" required placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label for="registerPassword">Senha</label>
+        <input type="password" id="registerPassword" required minlength="4" placeholder="Crie uma senha">
+      </div>
+      <button class="account-submit" type="submit">Create account
+      </button>
+    </form>
+
+    <div class="account-note">
+      <i class="bx bx-info-circle"></i>
+      Após a checagem você pode acompanhar sua compra pelo e-mail ou WhatsApp.
+         </div>
+  </div>
+
+  <div class="account-logged" id="accountLogged">
+    <div class="account-avatar">
+      <img id="profilePreview" src="" alt="Foto do perfil" style="display:none">
+      <i class="bx bx-user" id="profileDefaultIcon"></i>
+    </div>
+    <h3 id="loggedName">Bem-vindo(a)!</h3>
+    <p id="loggedEmail"></p>
+    <label for="profilePhotoInput" class="profile-photo-label">
+      <i class="bx bx-camera"></i> Adicionar foto de perfil
+    </label>
+    <input type="file" id="profilePhotoInput" accept="image/*">
+    <p class="profile-photo-hint">Escolha uma foto do seu dispositivo. Ela aparecerá aqui e no botão de perfil no topo.</p>
+    <button class="account-logout" onclick="logoutAccount()"><i class="bx bx-log-out"></i> Sign out</button>
+  </div>
+</aside>
+
+<section class="checkout" id="checkout">
+  <div class="checkout-container">
+    <div class="checkout-top">
+      <div class="logo">T7<span>STORE.</span></div>
+      <button onclick="closeCheckout()"><!--i class="bx bx-arrow-back"></i--> Back</button>
+    </div>
+
+    <h2>Finalize seu pedido</h2>
+    <p>Informe seus dados de contato e entrega antes de escolher a forma de pagamento.</p>
+
+    <form id="checkoutForm" class="formularioT7">
+      <div class="checkout-card">
+        <h3><!--i class="bx bx-user" style="font-size:20px;"></i--> Dados do cliente</h3>
+        <div class="form-group">
+          <label for="customerName">Nome completo</label>
+          <input id="customerName" required autocomplete="name" placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label for="customerEmail">Endereço de e-mail</label>
+          <input id="customerEmail" type="email" required autocomplete="email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Número de telefone</label>
+          <input id="customerPhone" type="tel" required autocomplete="tel" placeholder="(00) 00000-0000">
+        </div>
+      </div>
+
+      <div class="checkout-card">
+        <h3><!--i class="bx bx-map" style="font-size:20px;"></i--> Endereço de entrega</h3>
+        <div class="address-note">
+          <i class="bx bx-info-circle"></i>
+          <span>Informe seu endereço para que seu pedido seja entregue corretamente.</span>
+        </div>
+        <div class="form-group">
+          <label for="customerStreet">Rua / Endereço</label>
+          <input id="customerStreet" type="text" required autocomplete="street-address" placeholder="Nome da rua, número e complemento">
+        </div>
+        <div class="form-group">
+          <label for="customerCity">Cidade</label>
+          <input id="customerCity" type="text" required autocomplete="address-level2" placeholder="Sua cidade">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customerState">Estado</label>
+            <input id="customerState" type="text" required autocomplete="address-level1" placeholder="Ex.: SP">
+          </div>
+          <div class="form-group">
+            <label for="customerZip">ZIP code / CEP</label>
+            <input id="customerZip" type="text" required autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000">
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-card">
+        <h3><!--i class="bx bx-credit-card"></i--> Forma de pagamento</h3>
+
+        <!--label class="payment-option selected">
+          <i class="bx bx-qr"></i>
+          <span><strong>Pix</strong><small>Instant payment</small></span>
+          <input type="radio" name="payment" value="Pix" checked>
+        </label-->
+
+        <label class="payment-option">
+          <i class="bx bx-credit-card" ></i>
+          <span><strong>Cartão de crédito</strong><small>Pagamento com cartão de crédito</small></span>
+          <input type="radio" name="payment" value="Credit card" checked>
+        </label>
+
+        <!-- FORMULÁRIO QUE APARECE AO ESCOLHER CARTÃO -->
+        <div class="card-payment-form" id="cardPaymentForm">
+          <div class="card-form-title">
+            <i class="bx bx-credit-card-front"></i>
+            <div>
+              <strong>Dados do cartão de crédito</strong>
+              <small>Informe os dados do seu cartão</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cardHolder">Nome impresso no cartão</label>
+            <input
+              type="text"
+              id="cardHolder"
+              placeholder="Nome impresso no cartão"
+              autocomplete="cc-name"
+              disabled
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="cardNumber">Número do cartão</label>
+            <div class="card-number-wrap">
+              <input
+                type="text"
+                id="cardNumber"
+                placeholder="0000 0000 0000 0000"
+                inputmode="numeric"
+                autocomplete="cc-number"
+                maxlength="19"
+                disabled
+              >
+              <i class="bx bx-credit-card"></i>
+            </div>
+          </div>
+                  <div class="form-row">
+            <div class="form-group">
+              <label for="cardExpiry">Validade</label>
+              <input
+                type="text"
+                id="cardExpiry"
+                placeholder="MM/YY"
+                inputmode="numeric"
+                autocomplete="cc-exp"
+                maxlength="5"
+                disabled
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="cardCvv">Código de segurança (CVV)</label>
+              <input
+                type="password"
+                id="cardCvv"
+                placeholder="CVV"
+                inputmode="numeric"
+                autocomplete="cc-csc"
+                maxlength="4"
+                disabled
+              >
+            </div>
+          </div>
+<center>
+ <img src="./IMG_8084.jpeg" width="120" style="border-radius:5px;"/>
+</center>
+
+          <div class="card-security-note">
+            <i class="bx bx-lock-alt"></i>
+            <span>O pagamento é processado com segurança. Os dados do cartão são protegidos e não são armazenados em nosso site.</span>
+          </div>
+        </div>
+        
+      </div>
+      </script>
+
+      <div class="checkout-card">
+        <h3><i class="bx bx-receipt"></i> Resumo do pedido</h3>
+        <div id="checkoutItems"></div>
+        <div class="checkout-summary">
+          <span>Valor total</span>
+          <strong id="checkoutTotal">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <button type="submit" class="finish-button">
+        Continuar com o pedido <i class="bx bx-lock-alt"></i>
+      </button>
+
+      <div class="notice">
+       Após a checagem você pode acompanhar sua compra pelo e-mail ou WhatsApp.
+          </div>
+    </form>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+<script src="./tudo.js"></script>
+
+<script>
+(function(){
+  function cleanText(el){ return el ? (el.textContent || '').trim() : ''; }
+
+  function syncCustomerInformation(){
+    var name = cleanText(document.getElementById('loggedName'));
+    var email = cleanText(document.getElementById('loggedEmail'));
+    var nameInput = document.getElementById('customerName');
+    var emailInput = document.getElementById('customerEmail');
+    var loggedPanel = document.getElementById('accountLogged');
+    if (!loggedPanel || !nameInput || !emailInput) return;
+    var visible = getComputedStyle(loggedPanel).display !== 'none' &&
+                  !loggedPanel.hidden && loggedPanel.offsetHeight > 0;
+    if (!visible) return;
+    if (name && name !== 'Bem-vindo(a)!' && name !== 'Welcome') nameInput.value = name;
+    if (email && email.includes('@')) emailInput.value = email;
+  }
+
+  function updateCartCount(){
+    var list = document.getElementById('cartItems');
+    var label = document.getElementById('cartItemCount');
+    if (!list || !label) return;
+    var count = list.querySelectorAll('.cart-item').length;
+    label.textContent = count === 0 ? 'Seu carrinho is empty' :
+      count + (count === 1 ? ' produto selecionado' : ' produtos selecionados');
+  }
+
+  function addPopularToCart(name){
+    var cards = Array.from(document.querySelectorAll('#productsGrid .product'));
+    var match = cards.find(function(card){
+      return (card.querySelector('h3')?.textContent || '').trim().toLowerCase() === name.toLowerCase();
+    });
+    var button = match && match.querySelector('.add-button');
+    if (button) {
+      button.click();
+      var panel = document.getElementById('cartPanel');
+      if (panel && !panel.classList.contains('active') && typeof window.openCart === 'function') window.openCart();
+    } else {
+      var search = document.getElementById('searchInput');
+      if (search) {
+        search.value = name;
+        search.dispatchEvent(new Event('input', {bubbles:true}));
+        document.getElementById('produtos')?.scrollIntoView({behavior:'smooth'});
+      }
+    }
+  }
+
+  document.addEventListener('click', function(event){
+    var button = event.target.closest('.popular-add');
+    if (button) addPopularToCart(button.getAttribute('data-popular-product') || '');
+  });
+
+  document.addEventListener('DOMContentLoaded', function(){
+    var account = document.getElementById('accountLogged');
+    if (account) new MutationObserver(syncCustomerInformation).observe(account, {subtree:true,childList:true,characterData:true,attributes:true});
+    ['loginForm','registerForm'].forEach(function(id){
+      var form = document.getElementById(id);
+      if (form) form.addEventListener('submit', function(){
+        [250,700,1300].forEach(function(delay){ setTimeout(syncCustomerInformation, delay); });
+      });
+    });
+    var cart = document.getElementById('cartItems');
+    if (cart) new MutationObserver(updateCartCount).observe(cart, {subtree:true,childList:true,characterData:true});
+    updateCartCount();
+    syncCustomerInformation();
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  function cleanLoggedName(){
+    var el=document.getElementById('loggedName');
+    if(!el) return;
+    var value=(el.textContent||'').trim();
+    var cleaned=value.replace(/^\s*welcome(?:\s+back)?\s*[,!:\-]?\s*/i,'').trim();
+    if(cleaned && cleaned!==value) el.textContent=cleaned;
+  }
+  function start(){
+    var el=document.getElementById('loggedName');
+    if(!el) return;
+    cleanLoggedName();
+    new MutationObserver(cleanLoggedName).observe(el,{childList:true,characterData:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+
+
+<script>
+/* T7 — recursos isolados: carrossel e simulador de parcelamento */
+(function(){
+  'use strict';
+
+  function money(value){
+    return Number(value || 0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  }
+  function readPrice(element){
+    if(!element) return 0;
+    var match=(element.textContent||'').match(/R\$\s*([\d.]+,\d{2})/);
+    if(!match) return 0;
+    return Number(match[1].replace(/\./g,'').replace(',','.')) || 0;
+  }
+
+  function addInstallmentNotes(){
+    document.querySelectorAll('.popular-card').forEach(function(card){
+      var price=card.querySelector('.popular-info strong');
+      if(!price || card.querySelector('.installment-note')) return;
+      var amount=readPrice(price);
+      if(!amount) return;
+      var note=document.createElement('small');
+      note.className='installment-note';
+      note.textContent='ou 12x de '+money(amount/12)+'*';
+      price.insertAdjacentElement('afterend',note);
+    });
+    document.querySelectorAll('#productsGrid .product').forEach(function(card){
+      var price=card.querySelector('.price');
+      if(!price || card.querySelector('.installment-note')) return;
+      var amount=readPrice(price);
+      if(!amount) return;
+      var note=document.createElement('small');
+      note.className='installment-note';
+      note.textContent='ou 12x de '+money(amount/12)+'*';
+      price.insertAdjacentElement('afterend',note);
+    });
+  }
+
+  function setupPopularMarquee(){
+    var track=document.querySelector('.popular-track');
+    if(!track || track.dataset.marqueeReady) return;
+    var originals=Array.from(track.children);
+    if(!originals.length) return;
+
+    var viewport=document.createElement('div');
+    viewport.className='popular-marquee-viewport';
+    track.parentNode.insertBefore(viewport,track);
+    viewport.appendChild(track);
+
+    originals.forEach(function(card){
+      var clone=card.cloneNode(true);
+      clone.setAttribute('aria-hidden','true');
+      clone.querySelectorAll('button').forEach(function(button){
+        button.setAttribute('tabindex','-1');
+      });
+      track.appendChild(clone);
+    });
+
+    track.dataset.marqueeReady='true';
+    var offset=0, halfWidth=0, speed=.42, paused=false, dragging=false;
+    var pointerStart=0, offsetStart=0, moved=false, resumeTimer=null, frame=0;
+
+    function measure(){
+      halfWidth=0;
+      originals.forEach(function(card){ halfWidth += card.getBoundingClientRect().width; });
+      halfWidth += Math.max(0, originals.length-1)*14;
+      /* Inclui o espaço entre a última publicação original e a primeira cópia. */
+      halfWidth += 14;
+      if(halfWidth>0) offset=offset%halfWidth;
+      track.style.transform='translate3d('+(-offset)+'px,0,0)';
+    }
+    function pauseTemporarily(){
+      paused=true;
+      clearTimeout(resumeTimer);
+      resumeTimer=setTimeout(function(){
+        if(!dragging) paused=false;
+      },1600);
+    }
+    function animate(){
+      if(!paused && !dragging && halfWidth>0){
+        offset=(offset+speed)%halfWidth;
+        track.style.transform='translate3d('+(-offset)+'px,0,0)';
+      }
+      frame=requestAnimationFrame(animate);
+    }
+    viewport.addEventListener('pointerdown',function(event){
+      if(event.pointerType==='mouse' && event.button!==0) return;
+      clearTimeout(resumeTimer);
+      dragging=true; paused=true; moved=false;
+      pointerStart=event.clientX; offsetStart=offset;
+      viewport.classList.add('is-dragging');
+      try{viewport.setPointerCapture(event.pointerId);}catch(e){}
+    });
+    viewport.addEventListener('pointermove',function(event){
+      if(!dragging) return;
+      var delta=event.clientX-pointerStart;
+      if(Math.abs(delta)>5) moved=true;
+      if(moved && halfWidth>0){
+        offset=((offsetStart-delta)%halfWidth+halfWidth)%halfWidth;
+        track.style.transform='translate3d('+(-offset)+'px,0,0)';
+      }
+    });
+    function endDrag(){
+      if(!dragging) return;
+      dragging=false;
+      viewport.classList.remove('is-dragging');
+      if(moved){
+        viewport.dataset.skipClick='true';
+        setTimeout(function(){delete viewport.dataset.skipClick;},80);
+      }
+      pauseTemporarily();
+    }
+    viewport.addEventListener('pointerup',endDrag);
+    viewport.addEventListener('pointercancel',endDrag);
+    viewport.addEventListener('click',function(event){
+      if(viewport.dataset.skipClick==='true'){
+        event.preventDefault();event.stopPropagation();
+      }
+    },true);
+    viewport.addEventListener('mouseenter',function(){
+      paused=true;clearTimeout(resumeTimer);
+    });
+    viewport.addEventListener('mouseleave',function(){
+      if(!dragging) pauseTemporarily();
+    });
+    window.addEventListener('resize',measure);
+    if('ResizeObserver' in window){
+      new ResizeObserver(measure).observe(viewport);
+    }
+    measure();
+    if(frame) cancelAnimationFrame(frame);
+    animate();
+  }
+
+  function setupCheckoutInstallments(){
+    var summary=document.querySelector('#checkoutTotal');
+    if(!summary || document.querySelector('#t7Installments')) return;
+    var summaryCard=summary.closest('.checkout-card');
+    if(!summaryCard) return;
+
+    var box=document.createElement('div');
+    box.className='installment-control';
+    box.innerHTML=
+      '<label for="t7Installments">Parcelamento no cartão</label>'+
+      '<select id="t7Installments" name="installments"></select>'+
+      '<div class="installment-result" id="t7InstallmentResult"></div>'+
+      '<small class="installment-disclaimer">Simulação de valores em até 12 parcelas iguais. A confirmação das condições depende da operadora de pagamento.</small>';
+    var select=box.querySelector('select');
+    for(var n=1;n<=12;n++){
+      var option=document.createElement('option');
+      option.value=String(n);
+      option.textContent=n+'x';
+      select.appendChild(option);
+    }
+    select.value='1';
+    var checkoutSummary=summary.closest('.checkout-summary');
+    checkoutSummary.insertAdjacentElement('afterend',box);
+
+    function update(){
+      var total=readPrice(summary);
+      var count=Number(select.value)||1;
+      var result=document.getElementById('t7InstallmentResult');
+      result.textContent=total>0 ? count+'x de '+money(total/count)+' · Total: '+money(total) : 'Adicione produtos para calcular as parcelas.';
+    }
+    select.addEventListener('change',update);
+    new MutationObserver(update).observe(summary,{childList:true,subtree:true,characterData:true});
+    update();
+  }
+
+  function initialize(){
+    addInstallmentNotes();
+    setupPopularMarquee();
+    setupCheckoutInstallments();
+
+    var grid=document.getElementById('productsGrid');
+    if(grid && 'MutationObserver' in window){
+      new MutationObserver(function(){
+        addInstallmentNotes();
+      }).observe(grid,{childList:true,subtree:true});
+    }
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',initialize,{once:true});
+  }else{
+    initialize();
+  }
+  window.addEventListener('load',function(){
+    addInstallmentNotes();
+    setupPopularMarquee();
+    setupCheckoutInstallments();
+  },{once:true});
+})();
+</script>
+
+
+
+<script>
+/* Prepara uma mensagem com os dados do pedido para o vendedor. */
+(function(){
+  function montarMensagem(){
+    var nome=(document.getElementById('customerName')?.value || '').trim();
+    var produtos=[];
+    var lista=document.getElementById('checkoutItems');
+    if(lista){
+      lista.querySelectorAll('.cart-item, .checkout-item, li').forEach(function(item){
+        var nomeProduto=(item.querySelector('.cart-item-info strong, strong, h3, h4')?.textContent || item.textContent || '').trim();
+        if(nomeProduto && !produtos.includes(nomeProduto)) produtos.push(nomeProduto);
+      });
+    }
+    var aparelho=produtos.length ? produtos.join(', ') : 'o aparelho do meu pedido';
+    var total=(document.getElementById('checkoutTotal')?.textContent || '').trim();
+    var mensagem='Olá! Fiz o pagamento do aparelho '+aparelho+'.';
+    if(nome) mensagem+=' Meu nome é '+nome+'.';
+    if(total) mensagem+=' O valor do pedido é '+total+'.';
+    mensagem+=' Gostaria de confirmar o pedido e acompanhar o envio/entrega do aparelho. Obrigado(a)!';
+    return 'https://wa.me/258877308201?text='+encodeURIComponent(mensagem);
+  }
+  document.addEventListener('click',function(event){
+    var botao=event.target.closest('#t7WhatsAppTrack');
+    if(botao) botao.href=montarMensagem();
+  });
+})();
+</script>
+
+</body>
+</html>
